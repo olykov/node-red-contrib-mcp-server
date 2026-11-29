@@ -1,6 +1,6 @@
 {
   "name": "@olykov/node-red-mcp-server",
-  "version": "4.4.0-dev.1",
+  "version": "4.5.0-dev.1",
   "description": "Upstream-first Node-RED palette for exposing flows as MCP servers and tools.",
   "exports": {
     "./package.json": "./package.json"

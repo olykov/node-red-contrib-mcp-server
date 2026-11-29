@@ -831,6 +831,24 @@ describe('upstream nr-mcp-endpoint local extensions', () => {
         assert.equal(runtimeNode.listener, null);
     });
 
+    // MCP-URL-1
+    it('serves Admin Tools on their additional URLs', async () => {
+        const { RED, server, runtimeNode } = buildServer({ __runtime: adminRuntime({ serverPort: 18182, adminPath: '/mcp/admin',
+            adminAdditionalUrls: 'https://tail.example.test/internal/admin' }) });
+        RED.events.emit('flows:started');
+        await new Promise(resolve => setTimeout(resolve, 100));
+        try {
+            assert.deepStrictEqual(runtimeNode.adminEndpoint.additionalUrls, ['https://tail.example.test/internal/admin']);
+            const res = await mcpFetch('http://127.0.0.1:18182/internal/admin', { method: 'POST',
+                headers: { 'content-type': 'application/json', authorization: 'Bearer test-token', connection: 'close' },
+                body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/list' }) });
+            assert.deepStrictEqual((await res.json()).result.tools.map(tool => tool.name), ['get_flow']);
+        } finally {
+            await new Promise(resolve => server.emit('close', resolve));
+            await new Promise(resolve => runtimeNode.emit('close', resolve));
+        }
+    });
+
     it('does not let an endpoint take the Admin Tools path', () => {
         const { server, runtimeNode } = buildServer({ serverPath: '/mcp/ops', __runtime: adminRuntime({ serverPort: 18181 }) });
         runtimeNode.adminEndpoint.initializeServer();
