@@ -26,6 +26,9 @@
             adminPath: { value: '', validate: function(v) {
                 return !mcpAdminTools(this) || /^\/\S*$/.test(String(v || '').trim());
             } },
+            adminAdditionalUrls: { value: '', validate: function(v) {
+                return !mcpAdminTools(this) || mcpAdditionalUrls(v);
+            } },
             adminAuth: { value: '', type: 'nr-mcp-auth', required: false, validate: function(v) {
                 return !mcpAdminTools(this) || (!!v && v !== '_ADD_');
             } },
@@ -69,6 +72,16 @@
         }
     });
 
+    function mcpAdditionalUrls(v) {
+        return String(v || '').split(/[\s,]+/).filter(Boolean).every(function(value) {
+            try {
+                var url = new URL(value);
+                return ['http:', 'https:'].indexOf(url.protocol) !== -1 && !url.username && !url.password && !url.search && !url.hash &&
+                    !/^\/(oauth|\.well-known)(\/|$)/.test(url.pathname);
+            } catch (_) { return false; }
+        });
+    }
+
     function mcpAdminTools(node) {
         var box = $('#node-config-input-adminTools');
         return box.length ? box.prop('checked') : node.adminTools === true;
@@ -96,15 +109,7 @@
             serverName: { value: 'node-red-mcp-server', required: true },
             serverPath: { value: '/mcp', required: true },
             allowedGroups: { value: '', required: true },
-            additionalUrls: { value: '', validate: function(v) {
-                return String(v || '').split(/[\s,]+/).filter(Boolean).every(function(value) {
-                    try {
-                        var url = new URL(value);
-                        return ['http:', 'https:'].indexOf(url.protocol) !== -1 && !url.username && !url.password && !url.search && !url.hash &&
-                            !/^\/(oauth|\.well-known)(\/|$)/.test(url.pathname);
-                    } catch (_) { return false; }
-                });
-            } },
+            additionalUrls: { value: '', validate: mcpAdditionalUrls },
             toolTimeoutMs: { value: 30000, required: true, validate: function(v) {
                 return RED.validators.number()(v) && Number.isInteger(Number(v)) && v >= 1000 && v <= 600000;
             } },
@@ -183,6 +188,10 @@
     <div class="form-row mcp-admin-row">
         <label for="node-config-input-adminPath"><i class="fa fa-link"></i> <span data-i18n="nr-mcp-runtime.label.adminPath"></span></label>
         <input type="text" id="node-config-input-adminPath" data-i18n="[placeholder]nr-mcp-runtime.label.adminPathPlaceholder">
+    </div>
+    <div class="form-row mcp-admin-row">
+        <label for="node-config-input-adminAdditionalUrls"><i class="fa fa-link"></i> <span data-i18n="nr-mcp-runtime.label.adminAdditionalUrls"></span></label>
+        <input type="text" id="node-config-input-adminAdditionalUrls" data-i18n="[placeholder]nr-mcp-runtime.label.adminAdditionalUrlsPlaceholder">
     </div>
     <div class="form-row mcp-admin-row">
         <label for="node-config-input-adminAuth"><i class="fa fa-lock"></i> <span data-i18n="nr-mcp-runtime.label.adminAuth"></span></label>

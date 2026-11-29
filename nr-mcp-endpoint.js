@@ -635,7 +635,7 @@ module.exports = function (RED)
         endpoint.id = runtime.id + '-admin';
         for (const level of ['log', 'warn', 'error', 'debug']) endpoint[level] = message => runtime[level](message);
         setupEndpoint(endpoint, { runtime: runtime.id, auth: config.adminAuth, serverName: 'node-red-admin',
-            serverPath: config.adminPath, allowedGroups: config.adminGroups }, runtime, true);
+            serverPath: config.adminPath, additionalUrls: config.adminAdditionalUrls, allowedGroups: config.adminGroups }, runtime, true);
         return endpoint;
     }
 

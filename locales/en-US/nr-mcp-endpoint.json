@@ -19,6 +19,8 @@
             "adminTools": "Admin Tools",
             "adminPath": "Admin Path",
             "adminPathPlaceholder": "/mcp/admin",
+            "adminAdditionalUrls": "Additional URLs",
+            "adminAdditionalUrlsPlaceholder": "Optional, comma-separated full URLs",
             "adminAuth": "Auth",
             "adminGroups": "Groups",
             "adminRoles": "Roles",
