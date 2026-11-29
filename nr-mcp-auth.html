@@ -76,7 +76,7 @@
             groupClaim: { value: 'groups' },
             userClaim: { value: 'email' },
             redis: { value: '', type: 'nr-mcp-auth-storage', required: true },
-            accessTokenTtl: { value: 900, validate: function(v) { return Number.isInteger(Number(v)) && v > 0 && v <= 900; } },
+            accessTokenTtl: { value: 900, validate: function(v) { return Number.isInteger(Number(v)) && v > 0 && v <= 604800; } },
             refreshTokenTtl: { value: 604800, validate: function(v) { return Number.isInteger(Number(v)) && v > 0 && v <= 604800; } },
             sessionTtl: { value: 1814400, validate: function(v) { return Number.isInteger(Number(v)) && v > 0 && v <= 1814400; } }
         },

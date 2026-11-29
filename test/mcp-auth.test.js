@@ -326,7 +326,7 @@ describe('mcp auth token exchange', () => {
 
         assert.strictEqual(res.statusCode, 200);
         assert.strictEqual(res.body.token_type, 'Bearer');
-        assert.strictEqual(res.body.expires_in, 900);
+        assert.strictEqual(res.body.expires_in, 3600);
         assert.strictEqual(res.body.scope, 'resource:read');
         assert.ok(res.body.access_token);
         assert.strictEqual(auth.state.deleted, true);

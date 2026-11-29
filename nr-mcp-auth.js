@@ -4,7 +4,7 @@ module.exports = function (RED)
 
     const { createStorage, hashToken } = require('./lib/auth-storage');
     const { providerSettings, authStorageScope, authRouteSlug, mcpEnvName } = require('./lib/auth-provider');
-    const { RefreshTokenStore, refreshEncryptionKey, boundedTtl, ACCESS_TTL, REFRESH_IDLE_TTL, SESSION_TTL } = require('./lib/refresh-tokens');
+    const { RefreshTokenStore, refreshEncryptionKey, boundedTtl, ACCESS_TTL, ACCESS_TTL_MAX, REFRESH_IDLE_TTL, SESSION_TTL } = require('./lib/refresh-tokens');
     const OAUTH_TRANSACTION_TTL = 300;
 
     function envOrCredential(node, envName, credentialName)
@@ -88,7 +88,7 @@ module.exports = function (RED)
         {
             settings = providerSettings(config);
             node.oauthSlug = authRouteSlug(config);
-            node.accessTokenTtl = boundedTtl(config.accessTokenTtl, ACCESS_TTL);
+            node.accessTokenTtl = config.accessTokenTtl ? boundedTtl(config.accessTokenTtl, ACCESS_TTL_MAX) : ACCESS_TTL;
             node.refreshTokenTtl = boundedTtl(config.refreshTokenTtl, REFRESH_IDLE_TTL);
             node.sessionTtl = boundedTtl(config.sessionTtl, SESSION_TTL);
         } catch (error)
