@@ -124,7 +124,7 @@ none gets a configured URL for its path, otherwise the primary URL (Base URL + M
 request headers beyond choosing among configured URLs. A token is bound to the URL it was issued for, so a client
 signs in once per URL; this is OAuth audience binding, not network separation, because the Host is chosen by
 the client. Register each new host's `/oauth/<slug>/callback` with the identity provider. Tools, auth and Groups
-are the same on every URL. The runtime Admin Path has no Additional URLs. MCP paths under `/oauth/` or
+are the same on every URL. Admin Tools on the runtime take Additional URLs the same way. MCP paths under `/oauth/` or
 `/.well-known/` are refused, and an endpoint does not start when one of its URLs (compared without case,
 default port or trailing dot) is already served by an endpoint or Admin Tools that started first, on any
 runtime. Access tokens are also bound to the endpoint that issued them; tokens issued before 4.4 carry no
